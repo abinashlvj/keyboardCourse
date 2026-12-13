@@ -1,0 +1,1 @@
+import"./main-BAN809iq.js";document.addEventListener("DOMContentLoaded",()=>{const e=document.getElementById("support-form"),t=document.getElementById("support-success");e&&t&&e.addEventListener("submit",n=>{n.preventDefault(),t.removeAttribute("hidden"),e.reset()})});
