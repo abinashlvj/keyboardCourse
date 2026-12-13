@@ -1,33 +1,5 @@
 import './styles/main.css';
 
-const POLICY_CONTENT = {
-  'contact-support': {
-    eyebrow: 'Student Support',
-    title: 'Contact Growth Adda Support',
-    body: 'Need help with your Harmonium or Keyboard practice plan, payment receipt, or PDF workbook download? Reach us at support@growthadda.in and our music education team responds within 24 hours (Mon–Sat, 10 AM – 6 PM IST).',
-  },
-  'privacy-policy': {
-    eyebrow: 'Legal',
-    title: 'Privacy Policy',
-    body: 'Growth Adda collects only your name and email address at enrollment to generate your course receipt, deliver the 4 Days • 35 Powerful Alankars workbook, and share curriculum updates. We never sell or rent learner data to third parties.',
-  },
-  'terms-of-service': {
-    eyebrow: 'Legal',
-    title: 'Terms of Service',
-    body: 'Your ₹499 enrollment grants a personal, non-transferable lifetime license to the 4 Days • 35 Powerful Alankars PDF workbook, fingering tables, and future syllabus additions for individual practice.',
-  },
-  'refund-policy': {
-    eyebrow: 'Policy',
-    title: 'Refund & Cancellation Policy',
-    body: 'Because the 4-Day Alankar Workbook PDF is delivered immediately upon payment verification, completed downloads are generally non-refundable. Duplicate charges or technical delivery issues are resolved or refunded within 5–7 business days.',
-  },
-  'community-guidelines': {
-    eyebrow: 'Community',
-    title: 'Community Guidelines',
-    body: 'Growth Adda is a respectful, encouraging practice space for musicians of all skill levels. Share your daily 5-minute progress milestones, offer constructive feedback, and keep discussions focused on music craft.',
-  },
-};
-
 function initMobileMenu() {
   const menuBtn = document.getElementById('mobile-menu-toggle');
   const mobileDrawer = document.getElementById('mobile-nav-drawer');
@@ -155,36 +127,6 @@ function initCheckoutModal() {
   }
 }
 
-function initPolicyModal() {
-  const modal = document.getElementById('policy-modal');
-  const closeBtn = document.getElementById('close-policy');
-  const eyebrow = document.getElementById('policy-eyebrow');
-  const title = document.getElementById('policy-title');
-  const body = document.getElementById('policy-body');
-
-  if (!modal || !eyebrow || !title || !body) return;
-
-  document.querySelectorAll('[data-policy-key]').forEach((trigger) => {
-    trigger.addEventListener('click', (e) => {
-      e.preventDefault();
-      const key = trigger.getAttribute('data-policy-key');
-      const entry = POLICY_CONTENT[key];
-      if (!entry) return;
-      eyebrow.textContent = entry.eyebrow;
-      title.textContent = entry.title;
-      body.textContent = entry.body;
-      modal.removeAttribute('hidden');
-    });
-  });
-
-  if (closeBtn) {
-    closeBtn.addEventListener('click', () => modal.setAttribute('hidden', ''));
-  }
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) modal.setAttribute('hidden', '');
-  });
-}
-
 document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   setupTabs('instrument');
@@ -192,5 +134,4 @@ document.addEventListener('DOMContentLoaded', () => {
   initCurriculumUnlock();
   initScrollReveals();
   initCheckoutModal();
-  initPolicyModal();
 });
