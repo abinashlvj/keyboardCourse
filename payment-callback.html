@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Callback &amp; PDF Download — Growth Adda</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-md md:px-lg h-16 flex items-center justify-between gap-md">
+        <a href="/" class="flex items-center gap-sm shrink-0">
+          <span class="w-9 h-9 rounded-sm bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">music_note</span>
+          </span>
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Growth Adda</span>
+        </a>
+
+        <a href="/" class="inline-flex items-center gap-xs font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>Back to Course</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 py-2xl px-md md:px-lg">
+      <div class="max-w-4xl mx-auto flex flex-col gap-xl">
+
+        <!-- Payment Callback Hook Status Card -->
+        <section aria-labelledby="callback-heading" class="bg-obsidian text-on-obsidian border border-obsidian-outline rounded-lg p-lg md:p-xl flex flex-col gap-lg">
+          <div class="flex flex-wrap items-center justify-between gap-md border-b border-obsidian-outline pb-md">
+            <div class="flex items-center gap-md">
+              <span id="status-icon-wrap" class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span id="status-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">verified</span>
+              </span>
+              <div class="flex flex-col gap-xs">
+                <span id="callback-badge" class="inline-flex items-center px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm w-fit" data-design-text-token="label-sm">
+                  Callback Verified
+                </span>
+                <h1 id="callback-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-obsidian" data-design-text-token="headline-lg">
+                  Payment Successful — Your PDF is Ready
+                </h1>
+              </div>
+            </div>
+
+            <button id="simulate-callback-btn" type="button" class="px-md py-sm rounded-full bg-obsidian-surface border border-obsidian-outline text-on-obsidian-muted hover:text-on-obsidian font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+              Simulate Callback Re-check
+            </button>
+          </div>
+
+          <!-- Callback Payload & Download Progress -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+            <div class="bg-obsidian-surface border border-obsidian-outline rounded-md p-md flex flex-col gap-sm">
+              <span class="font-label text-label-sm text-on-obsidian-muted uppercase" data-design-text-token="label-sm">Payment Receipt</span>
+              <div class="flex justify-between gap-sm font-body text-body-sm">
+                <span class="text-on-obsidian-muted">Learner</span>
+                <span id="receipt-name" class="text-on-obsidian font-medium">Aarav Mehta</span>
+              </div>
+              <div class="flex justify-between gap-sm font-body text-body-sm">
+                <span class="text-on-obsidian-muted">Transaction ID</span>
+                <span id="receipt-txn" class="font-mono text-mono-md text-on-primary-container tabular-nums">GA-PAY-20261213-499</span>
+              </div>
+              <div class="flex justify-between gap-sm font-body text-body-sm">
+                <span class="text-on-obsidian-muted">Amount Paid</span>
+                <span class="font-mono text-mono-md text-on-obsidian tabular-nums">₹499.00</span>
+              </div>
+              <div class="flex justify-between gap-sm font-body text-body-sm">
+                <span class="text-on-obsidian-muted">Webhook Status</span>
+                <span id="webhook-status" class="font-mono text-mono-md text-secondary-container">200 OK • Verified</span>
+              </div>
+            </div>
+
+            <!-- Automatic PDF Download Card -->
+            <div class="bg-obsidian-surface border border-obsidian-outline rounded-md p-md flex flex-col justify-between gap-md">
+              <div class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-secondary-container text-headline-md shrink-0" aria-hidden="true">picture_as_pdf</span>
+                <div class="flex flex-col gap-xs">
+                  <h2 class="font-headline text-title-lg text-on-obsidian" data-design-text-token="title-lg">4-Days-35-Powerful-Alankars.pdf</h2>
+                  <p id="download-status-text" class="font-body text-body-sm text-on-obsidian-muted" data-design-text-token="body-sm">
+                    Auto-download triggered on payment confirmation. Keep this workbook for lifetime offline practice.
+                  </p>
+                </div>
+              </div>
+
+              <a id="pdf-download-link" href="/downloads/4-days-35-powerful-alankars.pdf" download="4-Days-35-Powerful-Alankars.pdf" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded-full bg-secondary-container text-on-secondary-container font-label text-label-lg transition-transform duration-state-change hover:-translate-y-0.5">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg">Download Course PDF</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick-Start Practice Checklist -->
+        <section aria-labelledby="quickstart-heading" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg md:p-xl grid grid-cols-1 md:grid-cols-12 gap-lg items-center">
+          <div class="md:col-span-5">
+            <img src="/images/four_day_journey_illustration.jpg" alt="Four-day Alankar practice journey illustration" class="w-full h-52 object-cover rounded-md border border-outline-variant" />
+          </div>
+          <div class="md:col-span-7 flex flex-col gap-md">
+            <h2 id="quickstart-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+              How to Start Day 1 Right Now
+            </h2>
+            <ul class="flex flex-col gap-sm font-body text-body-md text-on-surface-variant">
+              <li class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-primary text-title-md shrink-0" aria-hidden="true">check_circle</span>
+                <span>Set aside <strong>5 focused minutes</strong> and set your Sa on C# (Kali 1) for Harmonium or C Natural for Keyboard.</span>
+              </li>
+              <li class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-primary text-title-md shrink-0" aria-hidden="true">check_circle</span>
+                <span>Practice each of Day 1's 6 sequences <strong>5 times</strong> with curved fingers and steady tempo.</span>
+              </li>
+              <li class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-primary text-title-md shrink-0" aria-hidden="true">check_circle</span>
+                <span>Use the 4-Day Progress Tracker on Page 7 of your PDF to mark each completed day.</span>
+              </li>
+            </ul>
+            <div class="pt-xs">
+              <a href="/#curriculum" class="inline-flex items-center gap-xs font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">
+                <span>Review 4-Day Curriculum Online</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-obsidian text-on-obsidian border-t border-obsidian-outline py-lg px-md md:px-lg">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-md">
+        <p class="font-body text-body-sm text-on-obsidian-muted">© 2026 Growth Adda. Keep Practicing • Stay Consistent • Enjoy the Journey.</p>
+        <p class="font-mono text-mono-md text-on-primary-container">4 Days • 35 Powerful Alankars</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script type="module" src="/src/payment-callback.js"></script>
+</body>
+</html>
