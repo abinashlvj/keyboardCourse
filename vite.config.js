@@ -2,7 +2,7 @@ import { resolve } from 'path';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  base: '/course',
+  base: '/keyboardCourse',
   build: {
     rollupOptions: {
       input: {
